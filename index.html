@@ -3,38 +3,237 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stillleben-Labor</title>
+  <title>Stillleben-Notizbuch — Erlensträsschen 2026/27</title>
   <style>
-    :root { --bg:#121417; --panel:#1b1f24; --ink:#eef1f4; --muted:#9aa5b1; --accent:#e0a96d; --line:#2d343d; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
-    header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
-    .group { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-    button, label.btn { background:#252b33; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:7px 11px; cursor:pointer; font-size:14px; }
-    button.active { background:var(--accent); color:#15120e; border-color:var(--accent); font-weight:600; }
-    main { display:grid; grid-template-columns:1.45fr 1fr; gap:14px; padding:14px; max-width:1360px; margin:0 auto; }
-    @media (max-width:900px) { main { grid-template-columns:1fr; } }
-    .stage { position:relative; background:#0b0d10; border:1px solid var(--line); border-radius:12px; overflow:hidden; min-height:320px; }
-    .stage img { display:block; width:100%; height:auto; object-fit:contain; }
-    .pin { position:absolute; transform:translate(-50%,-50%); width:28px; height:28px; border-radius:999px; border:2px solid #fff; background:var(--accent); color:#15120e; font-weight:700; font-size:12px; display:grid; place-items:center; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.5); }
-    .pin.active { outline:3px solid #fff; transform:translate(-50%,-50%) scale(1.15); }
-    .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px; }
-    .muted { color:var(--muted); font-size:13px; }
-    .layer { border-left:3px solid var(--accent); padding:6px 10px; background:#14181d; border-radius:0 8px 8px 0; }
-    .tag { display:inline-block; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); margin-bottom:2px; }
-    details { background:#14181d; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
-    textarea { width:100%; min-height:76px; border-radius:8px; border:1px solid var(--line); background:#0f1216; color:var(--ink); padding:8px; font:inherit; }
-    input[type="file"] { display:none; }
+    :root {
+      --ink: #221c16;
+      --muted: #5a4f42;
+      --line: #8f7f6a;
+      --paper: rgba(248, 242, 228, 0.88);
+      --paper-strong: rgba(252, 247, 236, 0.95);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      background: #e9dec5 url("fotos/back.jpg") center / cover fixed no-repeat;
+    }
+    body {
+      background-color: rgba(244, 235, 214, 0.18);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--paper-strong);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--ink);
+      background: #111;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      align-items: center;
+    }
+    button, label.btn {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      padding: 7px 12px;
+      cursor: pointer;
+      margin-left: -1px;
+      transition: background 0.15s ease;
+    }
+    button:first-child { margin-left: 0; }
+    button:hover, label.btn:hover {
+      background: rgba(34, 28, 22, 0.08);
+    }
+    button.active {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      background: rgba(34, 28, 22, 0.05);
+      border-color: var(--ink);
+      z-index: 1;
+      position: relative;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      padding: 18px 20px 28px;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .stage {
+      position: relative;
+      background: #1a1612;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      overflow: hidden;
+      min-height: 300px;
+    }
+    .stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      border: 1px solid #fff;
+      background: rgba(34, 28, 22, 0.88);
+      color: #f8f2e4;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .pin.active {
+      background: #f8f2e4;
+      color: #221c16;
+      border: 2px solid #221c16;
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-self: start;
+    }
+    .card h2 {
+      margin: 4px 0 0;
+      font-size: 21px;
+      line-height: 1.25;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      font-style: italic;
+    }
+    .layer {
+      border-left: 2px solid var(--ink);
+      padding: 8px 12px;
+      background: rgba(255, 252, 245, 0.65);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    details {
+      background: rgba(255, 252, 245, 0.55);
+      border: 1px solid var(--line);
+      border-radius: 0;
+      padding: 9px 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+    details ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    details li { margin-bottom: 6px; }
+    textarea {
+      width: 100%;
+      min-height: 84px;
+      border-radius: 0;
+      border: 1px solid var(--ink);
+      background: rgba(255, 252, 245, 0.85);
+      color: var(--ink);
+      padding: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    input[type="file"] { display: none; }
   </style>
 </head>
 <body>
   <header>
-    <div class="group" id="scene-tabs"></div>
-    <div class="group" id="mode-tabs">
-      <button data-mode="discover" class="active">Entdecken</button>
-      <button data-mode="bridge">Brücken bauen</button>
-      <button data-mode="quiz">Quiz-Spur</button>
-      <label class="btn">Foto ersetzen <input type="file" id="photo-upload" accept="image/*" /></label>
+    <div class="brand">
+      <img src="fotos/logo.jpg" alt="Logo Primarschule Erlensträsschen" />
+      <div>
+        <div class="brand-title">Stillleben-Notizbuch</div>
+        <div class="brand-sub">Primarschule Erlensträsschen · 6. Klasse · 2026 / 2027</div>
+      </div>
+    </div>
+    <div class="nav-wrap">
+      <div class="group" id="scene-tabs"></div>
+      <div class="group" id="mode-tabs">
+        <button data-mode="discover" class="active">Entdecken</button>
+        <button data-mode="bridge">Brücken bauen</button>
+        <button data-mode="quiz">Quiz-Spur</button>
+        <label class="btn">Foto ersetzen <input type="file" id="photo-upload" accept="image/*" /></label>
+      </div>
     </div>
   </header>
 
@@ -91,7 +290,14 @@
         btn.style.top = (p.y * 100) + '%';
         btn.textContent = idx + 1;
         btn.title = p.label;
-        btn.onclick = () => { activePinId = p.id; layerStep = 1; revealHint = false; revealAnswer = false; renderPins(); renderPanel(); };
+        btn.onclick = () => {
+          activePinId = p.id;
+          layerStep = 1;
+          revealHint = false;
+          revealAnswer = false;
+          renderPins();
+          renderPanel();
+        };
         layer.appendChild(btn);
       });
     }
@@ -112,13 +318,13 @@
         if (!cur) return;
         const shown = cur.layers.slice(0, layerStep);
         panel.innerHTML = `
-          <div><div class="muted">${sc.title}</div><h2 style="margin:4px 0 0">${cur.label}</h2></div>
+          <div><div class="muted">${sc.title}</div><h2>${cur.label}</h2></div>
           ${shown.map(l => `<div class="layer"><div class="tag">${l.type}</div><div>${l.text}</div></div>`).join('')}
           <div class="group">
             <button id="next-layer" ${layerStep >= cur.layers.length ? 'disabled' : ''}>Nächste Schicht (${Math.min(layerStep, cur.layers.length)}/${cur.layers.length})</button>
             <button id="reset-layer">Zurück</button>
           </div>
-          ${cur.abstecher?.length ? `<details><summary>Abstecher</summary><ul>${cur.abstecher.map(a => `<li>${a}</li>`).join('')}</ul></details>` : ''}
+          ${cur.abstecher?.length ? `<details><summary>Verästelungen & Fakten</summary><ul>${cur.abstecher.map(a => `<li>${a}</li>`).join('')}</ul></details>` : ''}
         `;
         $('#next-layer')?.addEventListener('click', () => { layerStep++; renderPanel(); });
         $('#reset-layer')?.addEventListener('click', () => { layerStep = 1; renderPanel(); });
@@ -127,9 +333,9 @@
         const a = findPin(b.from), c = findPin(b.to);
         panel.innerHTML = `
           <div class="muted">Brücken bauen (ohne Richtig/Falsch)</div>
-          <h2 style="margin:0">${a?.pin.label || b.from} ↔ ${c?.pin.label || b.to}</h2>
-          <p>${b.prompt}</p>
-          <textarea placeholder="Deine 3 Schritte oder schräge Idee …"></textarea>
+          <h2>${a?.pin.label || b.from} ↔ ${c?.pin.label || b.to}</h2>
+          <p style="margin:0;line-height:1.5;">${b.prompt}</p>
+          <textarea placeholder="Deine 3 Schritte oder eine unerwartete Verbindung …"></textarea>
           <div class="group">
             <button id="toggle-trace">${revealBridge ? 'Spur verbergen' : 'Meine Spur zeigen'}</button>
             <button id="next-bridge">Nächste Brücke</button>
@@ -142,7 +348,7 @@
         const cur = sc.pins.find(p => p.id === activePinId) || sc.pins[0];
         panel.innerHTML = `
           <div class="muted">Quiz-Spur · ${cur.label}</div>
-          <h2 style="margin:0">${cur.quiz.prompt}</h2>
+          <h2>${cur.quiz.prompt}</h2>
           <div class="group">
             <button id="btn-hint">Hinweis</button>
             <button id="btn-ans">Antwort</button>
