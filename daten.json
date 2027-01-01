@@ -1,0 +1,510 @@
+{
+  "version": 1,
+  "title": "Stillleben-Labor — 13+",
+  "scenes": [
+    {
+      "id": "august",
+      "title": "August — Wasser, Überleben & Evolution",
+      "image": "fotos/august.jpg",
+      "pins": [
+        {
+          "id": "aug-melone",
+          "label": "Wassermelone & Süsswasser",
+          "x": 0.27,
+          "y": 0.45,
+          "tags": ["wasser", "biologie", "modell"],
+          "layers": [
+            { "type": "blick", "text": "Eine Wassermelone auf dem blauen Wassertischtuch." },
+            { "type": "fakt", "text": "Rund 97,5 % des Wassers sind Salzwasser; von den 2,5 % Süsswasser steckt das meiste in Eis und Grundwasser." },
+            { "type": "reibung", "text": "Als Erdmodell hinkt sie: Schale ≠ Kruste im Massstab, und Savannen-Pflanzen speichern Wasser fürs Überleben, nicht für uns." },
+            { "type": "frage", "text": "Was macht eine Analogie nützlich – und ab wann führt sie in die Irre?" }
+          ],
+          "abstecher": [
+            "Südliches Afrika / Halbwüsten als Herkunftsraum",
+            "Brücke zum Dezember: Schmelzendes Eis verschiebt den Meeresspiegel"
+          ],
+          "quiz": {
+            "prompt": "Warum ist '2,5 % Süsswasser' im Alltag noch kein Freibrief?",
+            "hint": "Wo steckt der Grossteil davon?",
+            "answer": "Ein grosser Teil ist in Gletschern/Eisschilden oder tief im Grundwasser gebunden – frei verfügbar ist ein winziger Bruchteil."
+          }
+        },
+        {
+          "id": "aug-ente-fisch",
+          "label": "Ente, Fisch & 1 kg = 1 l",
+          "x": 0.36,
+          "y": 0.43,
+          "tags": ["physik", "evolution", "wasser"],
+          "layers": [
+            { "type": "blick", "text": "Präparierte Ente neben dem Buch 'WAS IST EIN FISCH?'." },
+            { "type": "fakt", "text": "1 kg Wasser entspricht rund 1 Liter (bei 4 °C). Gefieder perlt ab, weil Fett/Wachs die Oberfläche abweist." },
+            { "type": "reibung", "text": "Biologisch sind 'Fische' keine geschlossene Gruppe; der abgemagerte Delfin/Rumpf-Gedanke mahnt: Form folgt Aufgabe." },
+            { "type": "frage", "text": "Wo willst du im Leben, dass etwas abperlt – und wo willst du Widerstand?" }
+          ],
+          "abstecher": [
+            "Steuerbord/Backbord aus der Schifffahrt",
+            "Miesmuscheln, Amphibien & Blütenpflanzen als Evolutions-Kette"
+          ],
+          "quiz": {
+            "prompt": "Welche einfache Mass-Gleichung hilft beim Abschätzen von Wasser?",
+            "hint": "Gewicht und Volumen.",
+            "answer": "Etwa 1 Kilogramm entspricht 1 Liter Wasser."
+          }
+        },
+        {
+          "id": "aug-sonnenblume-goldrute",
+          "label": "Sonnenblume & Goldrute",
+          "x": 0.78,
+          "y": 0.28,
+          "tags": ["botanik", "neophyten", "ökologie"],
+          "layers": [
+            { "type": "blick", "text": "Gelbe Blüten im Strauss – Korbblütler mit Nachbarn." },
+            { "type": "fakt", "text": "Ein Korbblütenstand besteht aus vielen Einzelblüten. Kanadische Goldruten sind in Europa gebietsfremde Neophyten." },
+            { "type": "reibung", "text": "Schön gelb heisst nicht automatisch harmlos für Wiesen – aber wer legt fest, was 'heimisch' ist?" },
+            { "type": "frage", "text": "Welche Arten kennst du, die sich extrem schnell ausbreiten?" }
+          ],
+          "abstecher": [
+            "Spiralen/Fibonacci an Blütenständen",
+            "Verbindung zu den Winterblühern im Dezember"
+          ],
+          "quiz": {
+            "prompt": "Was bezeichnet man als Neophyt?",
+            "hint": "Denk an 'neu' und 'Pflanze'.",
+            "answer": "Eine Pflanzenart, die nach 1492 (in der Neuzeit) in ein Gebiet eingeführt wurde, in dem sie vorher nicht heimisch war."
+          }
+        },
+        {
+          "id": "aug-vorrat-energie",
+          "label": "Destillat, Konserve & 9V-Pole",
+          "x": 0.16,
+          "y": 0.44,
+          "tags": ["technik", "überleben", "energie"],
+          "layers": [
+            { "type": "blick", "text": "Destilliertes Wasser, Konserven/Zwieback und Strom-Gedanken." },
+            { "type": "fakt", "text": "Destillieren trennt über Verdampfen/Kondensieren; Konservieren stoppt Mikroben; Plus/Minus bezeichnet Spannungsunterschiede." },
+            { "type": "reibung", "text": "Schiffszwieback (zweimal gebacken) hält trocken ewig – und verdursten geht viel schneller als verhungern." },
+            { "type": "frage", "text": "Was würdest du auf einer langen Reise zuerst rationieren?" }
+          ],
+          "abstecher": [
+            "Kohle, Dampfmaschine & WC-Papier-Kultur",
+            "Golfball als Wortspiel (Golf von Mexiko / Biskaya / Persien)"
+          ],
+          "quiz": {
+            "prompt": "Warum wurde Schiffszwieback zweimal gebacken?",
+            "hint": "Feuchtigkeit ist der Feind.",
+            "answer": "Um fast alle Restfeuchte zu entziehen, damit er nicht schimmelt und lange haltbar bleibt."
+          }
+        },
+        {
+          "id": "aug-europa",
+          "label": "Kontinent Europa (Reliefkarte)",
+          "x": 0.48,
+          "y": 0.80,
+          "tags": ["geografie", "europa", "kontinent"],
+          "layers": [
+            { "type": "blick", "text": "Die grosse Reliefkarte von Europa vorne am Tisch – ein ganzer Kontinent voller Falten." },
+            { "type": "fakt", "text": "Auf dieser Landmasse liegen grosse Gebirge (Alpen, Pyrenäen, Karpaten, Skanden), lange Ströme (Donau, Rhein, Wolga) und umschlossene Meere (Nordsee, Ostsee, Mittelmeer, Schwarzes Meer)." },
+            { "type": "reibung", "text": "Eine Karte zeigt das grosse Ganze – aber die Details (genaue Höhen, Grenzen, Flusslängen) ändern sich mit der Perspektive." },
+            { "type": "frage", "text": "Welche drei grossen Gebirge, Flüsse oder Meere findest du auf einen Blick?" }
+          ],
+          "abstecher": [
+            "Brücke zum Dezember: Vom Kontinent Europa zurück ins kleine 'Nest' Schweiz"
+          ],
+          "quiz": {
+            "prompt": "Nenne zwei grosse Gebirge und zwei Meere, die zum Kontinent Europa gehören.",
+            "hint": "Schau auf die Reliefkarte unten am Tisch.",
+            "answer": "Z. B. Alpen und Pyrenäen (oder Karpaten/Skanden) sowie Nordsee, Ostsee, Mittelmeer oder Schwarzes Meer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "oktober",
+      "title": "Oktober — Fliegen, Vermessung & Energie",
+      "image": "fotos/oktober.jpg",
+      "pins": [
+        {
+          "id": "okt-fliegen",
+          "label": "Rabe, Fliegerhaube & Saint-Exupéry",
+          "x": 0.24,
+          "y": 0.34,
+          "tags": ["luftfahrt", "geschichte", "literatur"],
+          "layers": [
+            { "type": "blick", "text": "Rabe mit Fliegerhaube, Modellflugzeuge, Karussell und 'Der kleine Prinz'." },
+            { "type": "fakt", "text": "Frühe Post- und Fernflüge brauchten Zwischenstopps und teils Schiffstransporte; Fliehkräfte wirken am Kettenkarussell." },
+            { "type": "reibung", "text": "Luftfahrt ist Freiheit und Technik – aber auch Verträge/Macht und Brüche wie 9/11." },
+            { "type": "frage", "text": "Welche Geschichte steckt hinter einem alten Fahrzeug?" }
+          ],
+          "abstecher": [
+            "Propeller vs. Düse, Rot/Grün",
+            "Baobab im Buch vs. Eiche"
+          ],
+          "quiz": {
+            "prompt": "Welche Kraft drückt dich beim Kettenkarussell nach aussen?",
+            "hint": "Trägheit in der Kurve.",
+            "answer": "Die Fliehkraft (Zentrifugalkraft) im rotierenden Bezugssystem."
+          }
+        },
+        {
+          "id": "okt-volumen",
+          "label": "Brockhaus, Flasche & Dose",
+          "x": 0.35,
+          "y": 0.48,
+          "tags": ["mathematik", "wissen", "volumen"],
+          "layers": [
+            { "type": "blick", "text": "Brockhaus-Band, Flasche, Dose, Zirkel und Geometrie-Skizzen." },
+            { "type": "fakt", "text": "33 cl (≈ 1/3 l) vs. 250 ml (1/4 l) zeigen, wie ungenau Alltagsschätzungen sind; Zylinder nutzen π." },
+            { "type": "reibung", "text": "Ein Lexikon ordnet Wissen langsam, das Netz schnell – aber 'schnell' heisst nicht 'geprüft'." },
+            { "type": "frage", "text": "Wo verlässt du dich blind auf eine Zahl?" }
+          ],
+          "abstecher": [
+            "Quader-Volumen & 200-CHF-Note",
+            "Radius, Durchmesser & Zirkel"
+          ],
+          "quiz": {
+            "prompt": "Welche Zahl taucht bei Kreis- und Zylinderberechnungen immer wieder auf?",
+            "hint": "Etwa 3,14159.",
+            "answer": "Die Kreiszahl Pi (π)."
+          }
+        },
+        {
+          "id": "okt-herbst-energie",
+          "label": "Fossilien & Herbstblätter",
+          "x": 0.48,
+          "y": 0.33,
+          "tags": ["chemie", "physik", "natur"],
+          "layers": [
+            { "type": "blick", "text": "Lampe, Feuerzeug, dunkle Brocken und Herbstblätter." },
+            { "type": "fakt", "text": "Herbstlaub wird nicht 'aktiv angemalt', sondern baut Chlorophyll ab; Lichtwellen zerlegt ein Prisma." },
+            { "type": "reibung", "text": "Fossil heisst 'ausgegraben' – wir verheizen uralte Sonne, als wäre sie unendlich." },
+            { "type": "frage", "text": "Wie sieht dein eigener 'Rückzug' aus, wenn es knapp wird?" }
+          ],
+          "abstecher": [
+            "Ginkgo, Feldahorn, Platane",
+            "Farbempfinden als Wellen-Übersetzung"
+          ],
+          "quiz": {
+            "prompt": "Was passiert im Herbst mit dem grünen Chlorophyll im Blatt?",
+            "hint": "Es wird nicht einfach 'weggezaubert'.",
+            "answer": "Es wird abgebaut und Stoffe werden zurückgezogen – andere Farbstoffe werden sichtbar."
+          }
+        },
+        {
+          "id": "okt-koordinaten",
+          "label": "Karten, Telefon & Twin Otter",
+          "x": 0.78,
+          "y": 0.66,
+          "tags": ["geografie", "technik", "netzwerke"],
+          "layers": [
+            { "type": "blick", "text": "Karten, Koordinaten-Zeichnungen, altes Telefon und Briefmarken." },
+            { "type": "fakt", "text": "Koordinaten machen Orte adressierbar; frühe Vermittlungen nutzten Steckfelder in Rastern." },
+            { "type": "reibung", "text": "Vermessung wirkt nüchtern – doch Symbole wie Freiheitsstatue oder Briefmarken tragen Politik mit." },
+            { "type": "frage", "text": "Was geht verloren, wenn die Welt nur noch aus Punkten besteht?" }
+          ],
+          "abstecher": [
+            "Tele + Phon",
+            "Schweizer Vermessungs-Twin-Otter"
+          ],
+          "quiz": {
+            "prompt": "Wofür stehen die Wortteile 'Tele-' und '-phon'?",
+            "hint": "Entfernung und Klang.",
+            "answer": "Fern (tele) und Ton/Stimme (phon)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "november",
+      "title": "November — der Neunte, Kälte & Kommerz",
+      "image": "fotos/november.jpg",
+      "pins": [
+        {
+          "id": "nov-tasse",
+          "label": "NOVEMBER-Tasse & Globus",
+          "x": 0.21,
+          "y": 0.57,
+          "tags": ["zeitrechnung", "etymologie", "kalender"],
+          "layers": [
+            { "type": "blick", "text": "Weisse Tasse 'NOVEMBER' mit dem Globus darin." },
+            { "type": "fakt", "text": "Lateinisch 'novem' = 9: Im altrömischen Kalender mit Start im März war er der neunte Monat." },
+            { "type": "reibung", "text": "Unsere Monatsnamen schleppen Geschichte mit, die längst nicht mehr zum Datum passt." },
+            { "type": "frage", "text": "Welche anderen Namen verraten noch ihre alte Nummer?" }
+          ],
+          "abstecher": [
+            "September (7), Oktober (8), Dezember (10)"
+          ],
+          "quiz": {
+            "prompt": "Warum heisst der November 'der Neunte', obwohl er der 11. Monat ist?",
+            "hint": "Wann begann das alte römische Jahr?",
+            "answer": "Weil das Jahr früher im März begann."
+          }
+        },
+        {
+          "id": "nov-pandora",
+          "label": "Pan-Dose & roter Erzstein",
+          "x": 0.30,
+          "y": 0.56,
+          "tags": ["mythologie", "chemie", "wortspiel"],
+          "layers": [
+            { "type": "blick", "text": "Blechdose mit 'Pan' und einem rostrot verfärbten Stein." },
+            { "type": "fakt", "text": "Eisenhaltiges Gestein oxidiert zu Eisenoxid (Rost); die 'Büchse' war ursprünglich ein Tonkrug." },
+            { "type": "reibung", "text": "Ein notdürftiger Deckel hält nicht alles draussen – Hoffnung bleibt oft als Frage zurück." },
+            { "type": "frage", "text": "Was würdest du in so einer Dose lieber eingeschlossen lassen?" }
+          ],
+          "abstecher": [
+            "Übersetzungsgeschichte des Mythos"
+          ],
+          "quiz": {
+            "prompt": "Was ist chemisch gesehen Rost?",
+            "hint": "Eisen + Sauerstoff.",
+            "answer": "Eisenoxid (entstanden durch Oxidation)."
+          }
+        },
+        {
+          "id": "nov-black-friday",
+          "label": "ALL YOU NEED IS LESS",
+          "x": 0.31,
+          "y": 0.72,
+          "tags": ["konsum", "sprache", "geld"],
+          "layers": [
+            { "type": "blick", "text": "Rote Karte 'ALL YOU NEED IS LESS' bei den Zuckerstangen." },
+            { "type": "fakt", "text": "Black Friday nach Thanksgiving zielt auf 'schwarze Zahlen' (Gewinn); im Alltag heisst Geld oft Moos, Kohle oder Kies." },
+            { "type": "reibung", "text": "Rabatte verkaufen Tempo – Weniger ist oft erst nach dem Kauf spürbar." },
+            { "type": "frage", "text": "Wann hat dich ein 'Angebot' zuletzt reingelegt?" }
+          ],
+          "abstecher": [
+            "Brücke zur Kohle im August und Oktober"
+          ],
+          "quiz": {
+            "prompt": "Was bedeuten 'schwarze Zahlen' in der Buchhaltung?",
+            "hint": "Gegenstück zu roten Zahlen.",
+            "answer": "Gewinn statt Verlust."
+          }
+        },
+        {
+          "id": "nov-thermometer",
+          "label": "Thermometer: 17,6 °C",
+          "x": 0.66,
+          "y": 0.37,
+          "tags": ["physik", "alltag", "energie"],
+          "layers": [
+            { "type": "blick", "text": "Digitales Thermometer bei 17,6 °C und 51 % Feuchte." },
+            { "type": "fakt", "text": "24 Menschen geben zusammen grob um die 2 kW Wärme ab – oft genug ohne Heizung." },
+            { "type": "reibung", "text": "Komfort ist Gewohnheit: Was sich kalt anfühlt, kann physikalisch völlig reichen." },
+            { "type": "frage", "text": "Wie viel Grad braucht es wirklich zum Denken?" }
+          ],
+          "abstecher": [
+            "Luftwechsel vs. Wärmeverlust"
+          ],
+          "quiz": {
+            "prompt": "Wie viel Heizleistung bringen 24 Personen ungefähr zusammen?",
+            "hint": "Etwa wie ein kleiner Heizlüfter.",
+            "answer": "Ungefähr 2 Kilowatt."
+          }
+        },
+        {
+          "id": "nov-dino-pilze",
+          "label": "Dinos, Federn & Pilze",
+          "x": 0.66,
+          "y": 0.62,
+          "tags": ["evolution", "biologie", "natur"],
+          "layers": [
+            { "type": "blick", "text": "Kleiner Dino, Federn und versteckte Pilze." },
+            { "type": "fakt", "text": "Vögel sind Dinosaurier; Pilze bilden ein eigenes Reich (Fungi) neben Tieren und Pflanzen." },
+            { "type": "reibung", "text": "Schuppige Hühnerfüsse erinnern an Reptilien – und das Myzel im Boden arbeitet unsichtbar." },
+            { "type": "frage", "text": "Welche Lebewesen übersehen wir, weil sie nicht 'niedlich' sind?" }
+          ],
+          "abstecher": [
+            "Brücke zur Ente im August"
+          ],
+          "quiz": {
+            "prompt": "Zu welchem Reich gehören Pilze?",
+            "hint": "Weder Tier noch Pflanze.",
+            "answer": "Fungi (eigenes drittes Reich)."
+          }
+        },
+        {
+          "id": "nov-candy-canes",
+          "label": "Candy Canes & Fichte",
+          "x": 0.25,
+          "y": 0.78,
+          "tags": ["kultur", "winter", "globalisierung"],
+          "layers": [
+            { "type": "blick", "text": "Zuckerstangen zwischen Fichtenzweigen." },
+            { "type": "fakt", "text": "Viele Wintermotive wanderten als Auswanderer-Bräuche in die USA und kamen kommerziell zurück." },
+            { "type": "reibung", "text": "Ostküsten-Kitsch trifft auf die Fichte als altes Zeichen fürs Durchhalten im Dunkeln." },
+            { "type": "frage", "text": "Was davon ist Tradition – und was Werbung?" }
+          ],
+          "abstecher": [
+            "Halloween-Rückimport"
+          ],
+          "quiz": {
+            "prompt": "Warum steht die Fichte im Winter für Durchhalten?",
+            "hint": "Schau auf die Nadeln.",
+            "answer": "Sie bleibt immergrün, wenn Laubbäume kahl sind."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dezember",
+      "title": "Dezember — Licht, Eiszeit & Landbrücken",
+      "image": "fotos/dezember.jpg",
+      "pins": [
+        {
+          "id": "dez-leuchter",
+          "label": "Leuchter & Kalender",
+          "x": 0.36,
+          "y": 0.35,
+          "tags": ["licht", "zeitrechnung", "etymologie"],
+          "layers": [
+            { "type": "blick", "text": "Kerzen neben dem Kalender für Dez/Jan/Feb." },
+            { "type": "fakt", "text": "'Decem' = 10 (römischer Start im März). Lichtfeste setzen Kontraste gegen lange Nächte." },
+            { "type": "reibung", "text": "Feuer gibt Wärme und Gefahr zugleich – Zündhölzer machen es alltäglich." },
+            { "type": "frage", "text": "Warum brauchen wir im Dezember Rituale?" }
+          ],
+          "abstecher": [
+            "Schweden- & Sicherheitszündhölzer"
+          ],
+          "quiz": {
+            "prompt": "Welche Zahl steckt im Wort 'Dezember'?",
+            "hint": "Lateinisch decem.",
+            "answer": "Zehn (10)."
+          }
+        },
+        {
+          "id": "dez-apfel-venus",
+          "label": "Apfel, Kugel & Venus",
+          "x": 0.38,
+          "y": 0.61,
+          "tags": ["kultur", "mythologie", "kunst"],
+          "layers": [
+            { "type": "blick", "text": "Apfel, Kugel in der Muschel und Venus-Relief." },
+            { "type": "fakt", "text": "Baumkugeln ersetzen oft Äpfel; Venus/Freya steckt im Freitag; Muscheln verknüpfen Kunst und Meer." },
+            { "type": "reibung", "text": "'Winterblüher' ist irreführend – am Herkunftsort ist oft gar nicht Winter." },
+            { "type": "frage", "text": "Welche Namen führen uns im Alltag in die Irre?" }
+          ],
+          "abstecher": [
+            "Amaryllis vs. Ritterstern"
+          ],
+          "quiz": {
+            "prompt": "Was war ein frühes Vorbild für Christbaumkugeln?",
+            "hint": "Liegt auf dem Tisch und ist essbar.",
+            "answer": "Äpfel."
+          }
+        },
+        {
+          "id": "dez-spiegel-eis",
+          "label": "Spiegel, Salz & Eis",
+          "x": 0.28,
+          "y": 0.72,
+          "tags": ["klima", "physik", "eiszeit"],
+          "layers": [
+            { "type": "blick", "text": "Spiegel unter Salz und Thermometer." },
+            { "type": "fakt", "text": "Eis reflektiert Sonnenlicht (Albedo); Salz senkt den Gefrierpunkt." },
+            { "type": "reibung", "text": "Weniger Eis = dunkleres Meer = mehr Wärmeaufnahme = noch schnelleres Schmelzen." },
+            { "type": "frage", "text": "Wo kippt ein System in eine Rückkopplung?" }
+          ],
+          "abstecher": [
+            "Bergsalz vs. Meersalz"
+          ],
+          "quiz": {
+            "prompt": "Wie heisst der Effekt, bei dem Eis Sonnenlicht zurückwirft?",
+            "hint": "Fängt mit A an.",
+            "answer": "Albedo-Effekt."
+          }
+        },
+        {
+          "id": "dez-landbruecken",
+          "label": "Globus & Landbrücken",
+          "x": 0.50,
+          "y": 0.85,
+          "tags": ["geografie", "migration", "kultur"],
+          "layers": [
+            { "type": "blick", "text": "Globus unter dem Tisch im Kontext von Eiszeit und Wanderung." },
+            { "type": "fakt", "text": "In der Eiszeit lag der Meeresspiegel rund 120 m tiefer – Landbrücken öffneten Wege bis Australien." },
+            { "type": "reibung", "text": "Der Bumerang war bei den Aborigines ein vielseitiges Werkzeug, bevor er hier zum Sport-Gimmick wurde." },
+            { "type": "frage", "text": "Wie verändert Küstenlinie, wer wohin kommt?" }
+          ],
+          "abstecher": [
+            "Rückkehrende Wurfobjekte"
+          ],
+          "quiz": {
+            "prompt": "Um wie viel Meter lag der Meeresspiegel in der letzten Eiszeit etwa tiefer?",
+            "hint": "Etwas über 100 Meter.",
+            "answer": "Rund 120 Meter."
+          }
+        },
+        {
+          "id": "dez-sirup",
+          "label": "Sirup & dunkle Tage",
+          "x": 0.51,
+          "y": 0.25,
+          "tags": ["alltag", "energie", "psychologie"],
+          "layers": [
+            { "type": "blick", "text": "Flasche Beeren-Sirup zwischen Kalender und Kerzen." },
+            { "type": "fakt", "text": "Sirup ist im Kern Wasser plus viel Zucker – schnelle Energie." },
+            { "type": "reibung", "text": "Im Dunkeln zieht es uns zu Süssem, weil es kurz wärmt und belohnt." },
+            { "type": "frage", "text": "Wann hilft ein Zucker-Kick – und wann bremst er?" }
+          ],
+          "abstecher": [
+            "Brücke zu den Candy Canes"
+          ],
+          "quiz": {
+            "prompt": "Woraus besteht Sirup im Kern?",
+            "hint": "Zwei Grundzutaten.",
+            "answer": "Wasser und Zucker (plus Aroma/Saft)."
+          }
+        },
+        {
+          "id": "dez-schweiz-wasserschloss",
+          "label": "Schweizer Karte & Wasserschloss",
+          "x": 0.67,
+          "y": 0.60,
+          "tags": ["schweiz", "wasser", "sprachen"],
+          "layers": [
+            { "type": "blick", "text": "Zurück ins 'Nest': die alte Verkehrs- & Touristen-Karte der Schweiz." },
+            { "type": "fakt", "text": "Gebirgstäler trennten Menschen über Jahrhunderte – deshalb entstanden hier auf engstem Raum so viele Dialekte, 4 Landessprachen und 26 Kantone." },
+            { "type": "reibung", "text": "Die Schweiz gilt als 'Wasserschloss Europas' (solange die Gletscher noch da sind!): Von hier fliesst Wasser über den Rhein in die Nordsee, über die Rhone ins Mittelmeer, über den Tessin/Po in die Adria – und über den Inn (Innsbruck) in die Donau bis ins Schwarze Meer." },
+            { "type": "frage", "text": "Was passiert mit unserem 'Wasserschloss', wenn die Gletscher weiter schmelzen?" }
+          ],
+          "abstecher": [
+            "Brücke zum August: Von der Europakarte direkt in ein einzelnes Alpental",
+            "Inn → Innsbruck → Donau → Schwarzes Meer (Richtung Krim)"
+          ],
+          "quiz": {
+            "prompt": "In welches ferne Meer fliesst das Wasser aus dem Engadin (über den Inn und die Donau)?",
+            "hint": "Denk an Innsbruck, Wien und die Richtung nach Südosten (bei der Krim).",
+            "answer": "Ins Schwarze Meer."
+          }
+        }
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "from": "aug-melone",
+      "to": "dez-spiegel-eis",
+      "prompt": "Wasser im Speicher: Wie hängen Süsswasser-Knappheit und Eis-Albedo zusammen?",
+      "my_trace": ["Speicherorte", "Rückkopplung", "Grenzen"]
+    },
+    {
+      "from": "aug-europa",
+      "to": "dez-schweiz-wasserschloss",
+      "prompt": "Vom Kontinent ins Nest: Wie verbindet das Wasserschloss Schweiz ganz Europa?",
+      "my_trace": ["Gletscher", "Wasserscheide", "4 Meere"]
+    },
+    {
+      "from": "okt-fliegen",
+      "to": "dez-landbruecken",
+      "prompt": "Reisen früher und heute: Von Landbrücken zu Luftkorridoren.",
+      "my_trace": ["Hindernisse", "Tempo", "Macht"]
+    },
+    {
+      "from": "nov-black-friday",
+      "to": "dez-sirup",
+      "prompt": "Hunger nach mehr: Konsum-Rausch vs. Energie-Bedarf im Winter.",
+      "my_trace": ["Reiz", "Kurzfristig", "Alternativen"]
+    }
+  ]
+}

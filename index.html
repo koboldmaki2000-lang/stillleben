@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stillleben-Labor</title>
+  <style>
+    :root { --bg:#121417; --panel:#1b1f24; --ink:#eef1f4; --muted:#9aa5b1; --accent:#e0a96d; --line:#2d343d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+    header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+    .group { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    button, label.btn { background:#252b33; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:7px 11px; cursor:pointer; font-size:14px; }
+    button.active { background:var(--accent); color:#15120e; border-color:var(--accent); font-weight:600; }
+    main { display:grid; grid-template-columns:1.45fr 1fr; gap:14px; padding:14px; max-width:1360px; margin:0 auto; }
+    @media (max-width:900px) { main { grid-template-columns:1fr; } }
+    .stage { position:relative; background:#0b0d10; border:1px solid var(--line); border-radius:12px; overflow:hidden; min-height:320px; }
+    .stage img { display:block; width:100%; height:auto; object-fit:contain; }
+    .pin { position:absolute; transform:translate(-50%,-50%); width:28px; height:28px; border-radius:999px; border:2px solid #fff; background:var(--accent); color:#15120e; font-weight:700; font-size:12px; display:grid; place-items:center; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.5); }
+    .pin.active { outline:3px solid #fff; transform:translate(-50%,-50%) scale(1.15); }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+    .muted { color:var(--muted); font-size:13px; }
+    .layer { border-left:3px solid var(--accent); padding:6px 10px; background:#14181d; border-radius:0 8px 8px 0; }
+    .tag { display:inline-block; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); margin-bottom:2px; }
+    details { background:#14181d; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+    textarea { width:100%; min-height:76px; border-radius:8px; border:1px solid var(--line); background:#0f1216; color:var(--ink); padding:8px; font:inherit; }
+    input[type="file"] { display:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="group" id="scene-tabs"></div>
+    <div class="group" id="mode-tabs">
+      <button data-mode="discover" class="active">Entdecken</button>
+      <button data-mode="bridge">Brücken bauen</button>
+      <button data-mode="quiz">Quiz-Spur</button>
+      <label class="btn">Foto ersetzen <input type="file" id="photo-upload" accept="image/*" /></label>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage">
+      <img id="scene-img" alt="Stillleben" />
+      <div id="pins-layer"></div>
+    </section>
+    <aside class="card" id="panel"></aside>
+  </main>
+
+  <script>
+    let DATA = null, sceneIdx = 0, mode = 'discover', activePinId = null, layerStep = 1, bridgeIdx = 0, revealBridge = false, revealHint = false, revealAnswer = false;
+    const $ = (s) => document.querySelector(s);
+
+    async function init() {
+      const res = await fetch('daten.json');
+      DATA = await res.json();
+      renderSceneTabs();
+      selectScene(0);
+    }
+
+    function renderSceneTabs() {
+      const box = $('#scene-tabs');
+      box.innerHTML = '';
+      DATA.scenes.forEach((sc, i) => {
+        const b = document.createElement('button');
+        b.textContent = sc.id[0].toUpperCase() + sc.id.slice(1);
+        b.classList.toggle('active', i === sceneIdx);
+        b.onclick = () => selectScene(i);
+        box.appendChild(b);
+      });
+    }
+
+    function selectScene(i) {
+      sceneIdx = i;
+      const sc = DATA.scenes[sceneIdx];
+      $('#scene-img').src = sc.image;
+      activePinId = sc.pins[0]?.id || null;
+      layerStep = 1; revealHint = false; revealAnswer = false;
+      renderSceneTabs();
+      renderPins();
+      renderPanel();
+    }
+
+    function renderPins() {
+      const sc = DATA.scenes[sceneIdx];
+      const layer = $('#pins-layer');
+      layer.innerHTML = '';
+      sc.pins.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'pin' + (p.id === activePinId ? ' active' : '');
+        btn.style.left = (p.x * 100) + '%';
+        btn.style.top = (p.y * 100) + '%';
+        btn.textContent = idx + 1;
+        btn.title = p.label;
+        btn.onclick = () => { activePinId = p.id; layerStep = 1; revealHint = false; revealAnswer = false; renderPins(); renderPanel(); };
+        layer.appendChild(btn);
+      });
+    }
+
+    function findPin(id) {
+      for (const sc of DATA.scenes) {
+        const found = sc.pins.find(p => p.id === id);
+        if (found) return { pin: found, scene: sc };
+      }
+      return null;
+    }
+
+    function renderPanel() {
+      const sc = DATA.scenes[sceneIdx];
+      const panel = $('#panel');
+      if (mode === 'discover') {
+        const cur = sc.pins.find(p => p.id === activePinId) || sc.pins[0];
+        if (!cur) return;
+        const shown = cur.layers.slice(0, layerStep);
+        panel.innerHTML = `
+          <div><div class="muted">${sc.title}</div><h2 style="margin:4px 0 0">${cur.label}</h2></div>
+          ${shown.map(l => `<div class="layer"><div class="tag">${l.type}</div><div>${l.text}</div></div>`).join('')}
+          <div class="group">
+            <button id="next-layer" ${layerStep >= cur.layers.length ? 'disabled' : ''}>Nächste Schicht (${Math.min(layerStep, cur.layers.length)}/${cur.layers.length})</button>
+            <button id="reset-layer">Zurück</button>
+          </div>
+          ${cur.abstecher?.length ? `<details><summary>Abstecher</summary><ul>${cur.abstecher.map(a => `<li>${a}</li>`).join('')}</ul></details>` : ''}
+        `;
+        $('#next-layer')?.addEventListener('click', () => { layerStep++; renderPanel(); });
+        $('#reset-layer')?.addEventListener('click', () => { layerStep = 1; renderPanel(); });
+      } else if (mode === 'bridge') {
+        const b = DATA.bridges[bridgeIdx % DATA.bridges.length];
+        const a = findPin(b.from), c = findPin(b.to);
+        panel.innerHTML = `
+          <div class="muted">Brücken bauen (ohne Richtig/Falsch)</div>
+          <h2 style="margin:0">${a?.pin.label || b.from} ↔ ${c?.pin.label || b.to}</h2>
+          <p>${b.prompt}</p>
+          <textarea placeholder="Deine 3 Schritte oder schräge Idee …"></textarea>
+          <div class="group">
+            <button id="toggle-trace">${revealBridge ? 'Spur verbergen' : 'Meine Spur zeigen'}</button>
+            <button id="next-bridge">Nächste Brücke</button>
+          </div>
+          ${revealBridge ? `<div class="layer"><div class="tag">Meine Spur</div><div>${b.my_trace.join(' → ')}</div></div>` : ''}
+        `;
+        $('#toggle-trace').onclick = () => { revealBridge = !revealBridge; renderPanel(); };
+        $('#next-bridge').onclick = () => { bridgeIdx++; revealBridge = false; renderPanel(); };
+      } else {
+        const cur = sc.pins.find(p => p.id === activePinId) || sc.pins[0];
+        panel.innerHTML = `
+          <div class="muted">Quiz-Spur · ${cur.label}</div>
+          <h2 style="margin:0">${cur.quiz.prompt}</h2>
+          <div class="group">
+            <button id="btn-hint">Hinweis</button>
+            <button id="btn-ans">Antwort</button>
+          </div>
+          ${revealHint ? `<div class="layer"><div class="tag">Hinweis</div><div>${cur.quiz.hint}</div></div>` : ''}
+          ${revealAnswer ? `<div class="layer"><div class="tag">Antwort</div><div>${cur.quiz.answer}</div></div>` : ''}
+        `;
+        $('#btn-hint').onclick = () => { revealHint = !revealHint; renderPanel(); };
+        $('#btn-ans').onclick = () => { revealAnswer = !revealAnswer; renderPanel(); };
+      }
+    }
+
+    document.querySelectorAll('#mode-tabs button[data-mode]').forEach(btn => {
+      btn.onclick = () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll('#mode-tabs button[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
+        renderPanel();
+      };
+    });
+
+    $('#photo-upload').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      $('#scene-img').src = URL.createObjectURL(file);
+    });
+
+    init();
+  </script>
+</body>
+</html>
