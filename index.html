@@ -9,17 +9,24 @@
       --ink: #221c16;
       --muted: #4a4035;
       --line: #7a6b58;
-      --paper: rgba(248, 242, 228, 0.88);
-      --paper-btn: rgba(248, 242, 228, 0.82);
+      --paper: rgba(248, 242, 228, 0.9);
+      --paper-btn: rgba(248, 242, 228, 0.85);
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
       color: var(--ink);
       font-family: Georgia, "Times New Roman", Cambria, serif;
-      background: #e9dec5 url("fotos/back.jpg") center / cover fixed no-repeat;
+      background-color: #c9b592;
+      background-image: url("fotos/back.jpg");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-attachment: fixed;
     }
     header {
       display: flex;
@@ -27,8 +34,9 @@
       gap: 16px;
       align-items: center;
       justify-content: space-between;
-      padding: 26px 28px 12px;
-      max-width: 1380px;
+      padding: 24px 36px 10px;
+      width: 100%;
+      max-width: 1600px;
       margin: 0 auto;
       background: transparent;
       border: none;
@@ -47,17 +55,17 @@
       background: transparent;
     }
     .brand-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: 0.02em;
       line-height: 1.2;
-      text-shadow: 0 1px 6px rgba(255, 248, 232, 0.9);
+      text-shadow: 0 1px 6px rgba(255, 248, 232, 0.92);
     }
     .brand-sub {
       font-size: 13px;
       color: var(--muted);
       font-style: italic;
-      text-shadow: 0 1px 6px rgba(255, 248, 232, 0.9);
+      text-shadow: 0 1px 6px rgba(255, 248, 232, 0.92);
     }
     .nav-wrap {
       display: flex;
@@ -85,13 +93,13 @@
     }
     button:first-child { margin-left: 0; }
     button:hover {
-      background: rgba(252, 247, 236, 0.96);
+      background: rgba(252, 247, 236, 0.98);
     }
     button.active {
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 4px;
-      background: rgba(252, 247, 236, 0.96);
+      background: rgba(252, 247, 236, 0.98);
       border-color: var(--ink);
       z-index: 1;
       position: relative;
@@ -102,14 +110,22 @@
     }
     main {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 20px;
-      padding: 34px 28px 44px;
-      max-width: 1380px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      padding: 20px 36px 44px;
+      width: 100%;
+      max-width: 1600px;
       margin: 0 auto;
     }
-    @media (max-width: 920px) {
-      main { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; padding: 16px 18px 36px; }
+      header { padding: 18px 18px 8px; }
+      html, body { background-size: cover; }
+    }
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
     .stage {
       position: relative;
@@ -128,17 +144,17 @@
     .pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       margin: 0;
       padding: 0;
       border-radius: 0;
       border: 1px solid #fff;
-      background: rgba(34, 28, 22, 0.88);
+      background: rgba(34, 28, 22, 0.9);
       color: #f8f2e4;
       font-family: inherit;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -147,7 +163,21 @@
       background: #f8f2e4;
       color: #221c16;
       border: 2px solid #221c16;
-      transform: translate(-50%, -50%) scale(1.12);
+      transform: translate(-50%, -50%) scale(1.14);
+    }
+    .pin-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+    }
+    .pin-chip {
+      font-size: 12px;
+      padding: 4px 8px;
+      margin: 0 !important;
+      background: rgba(255, 252, 245, 0.72);
     }
     .card {
       background: var(--paper);
@@ -174,7 +204,7 @@
     .layer {
       border-left: 2px solid var(--ink);
       padding: 8px 12px;
-      background: rgba(255, 252, 245, 0.65);
+      background: rgba(255, 252, 245, 0.72);
       line-height: 1.5;
       font-size: 15px;
     }
@@ -187,7 +217,7 @@
       margin-bottom: 3px;
     }
     details {
-      background: rgba(255, 252, 245, 0.55);
+      background: rgba(255, 252, 245, 0.62);
       border: 1px solid var(--line);
       border-radius: 0;
       padding: 9px 12px;
@@ -208,7 +238,7 @@
       min-height: 84px;
       border-radius: 0;
       border: 1px solid var(--ink);
-      background: rgba(255, 252, 245, 0.85);
+      background: rgba(255, 252, 245, 0.88);
       color: var(--ink);
       padding: 10px;
       font-family: inherit;
@@ -220,7 +250,7 @@
 <body>
   <header>
     <div class="brand">
-      <img src="fotos/logo.jpg" alt="Logo Primarschule Erlensträsschen" />
+      <img src="fotos/logo.jpg" alt="Logo Primarschule Erlensträsschen" onerror="this.style.visibility='hidden';" />
       <div>
         <div class="brand-title">Stillleben-Notizbuch</div>
         <div class="brand-sub">Primarschule Erlensträsschen · 6. Klasse · 2026 / 2027</div>
@@ -237,9 +267,12 @@
   </header>
 
   <main>
-    <section class="stage" id="stage">
-      <img id="scene-img" alt="Stillleben" />
-      <div id="pins-layer"></div>
+    <section class="stage-wrap">
+      <div class="stage" id="stage">
+        <img id="scene-img" alt="Stillleben" />
+        <div id="pins-layer"></div>
+      </div>
+      <div class="pin-index" id="pin-index"></div>
     </section>
     <aside class="card" id="panel"></aside>
   </main>
@@ -275,6 +308,17 @@
       layerStep = 1; revealHint = false; revealAnswer = false;
       renderSceneTabs();
       renderPins();
+      renderPinIndex();
+      renderPanel();
+    }
+
+    function choosePin(id) {
+      activePinId = id;
+      layerStep = 1;
+      revealHint = false;
+      revealAnswer = false;
+      renderPins();
+      renderPinIndex();
       renderPanel();
     }
 
@@ -289,15 +333,21 @@
         btn.style.top = (p.y * 100) + '%';
         btn.textContent = idx + 1;
         btn.title = p.label;
-        btn.onclick = () => {
-          activePinId = p.id;
-          layerStep = 1;
-          revealHint = false;
-          revealAnswer = false;
-          renderPins();
-          renderPanel();
-        };
+        btn.onclick = () => choosePin(p.id);
         layer.appendChild(btn);
+      });
+    }
+
+    function renderPinIndex() {
+      const sc = DATA.scenes[sceneIdx];
+      const box = $('#pin-index');
+      box.innerHTML = '';
+      sc.pins.forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.className = 'pin-chip' + (p.id === activePinId ? ' active' : '');
+        b.textContent = `${idx + 1}. ${p.label}`;
+        b.onclick = () => choosePin(p.id);
+        box.appendChild(b);
       });
     }
 
