@@ -7,10 +7,10 @@
   <style>
     :root {
       --ink: #221c16;
-      --muted: #5a4f42;
-      --line: #8f7f6a;
+      --muted: #4a4035;
+      --line: #7a6b58;
       --paper: rgba(248, 242, 228, 0.88);
-      --paper-strong: rgba(252, 247, 236, 0.95);
+      --paper-btn: rgba(248, 242, 228, 0.82);
     }
     * { box-sizing: border-box; }
     html, body {
@@ -21,42 +21,43 @@
       font-family: Georgia, "Times New Roman", Cambria, serif;
       background: #e9dec5 url("fotos/back.jpg") center / cover fixed no-repeat;
     }
-    body {
-      background-color: rgba(244, 235, 214, 0.18);
-    }
     header {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
-      background: var(--paper-strong);
-      border-bottom: 1px solid var(--line);
+      padding: 26px 28px 12px;
+      max-width: 1380px;
+      margin: 0 auto;
+      background: transparent;
+      border: none;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
     .brand img {
-      width: 58px;
-      height: 58px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--ink);
-      background: #111;
+      background: transparent;
     }
     .brand-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: 0.02em;
       line-height: 1.2;
+      text-shadow: 0 1px 6px rgba(255, 248, 232, 0.9);
     }
     .brand-sub {
       font-size: 13px;
       color: var(--muted);
       font-style: italic;
+      text-shadow: 0 1px 6px rgba(255, 248, 232, 0.9);
     }
     .nav-wrap {
       display: flex;
@@ -70,27 +71,27 @@
       gap: 0;
       align-items: center;
     }
-    button, label.btn {
+    button {
       font-family: inherit;
       font-size: 14px;
       color: var(--ink);
-      background: transparent;
+      background: var(--paper-btn);
       border: 1px solid var(--line);
       border-radius: 0;
-      padding: 7px 12px;
+      padding: 7px 13px;
       cursor: pointer;
       margin-left: -1px;
       transition: background 0.15s ease;
     }
     button:first-child { margin-left: 0; }
-    button:hover, label.btn:hover {
-      background: rgba(34, 28, 22, 0.08);
+    button:hover {
+      background: rgba(252, 247, 236, 0.96);
     }
     button.active {
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 4px;
-      background: rgba(34, 28, 22, 0.05);
+      background: rgba(252, 247, 236, 0.96);
       border-color: var(--ink);
       z-index: 1;
       position: relative;
@@ -102,8 +103,8 @@
     main {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
-      gap: 18px;
-      padding: 18px 20px 28px;
+      gap: 20px;
+      padding: 34px 28px 44px;
       max-width: 1380px;
       margin: 0 auto;
     }
@@ -152,7 +153,7 @@
       background: var(--paper);
       border: 1px solid var(--ink);
       border-radius: 0;
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -214,7 +215,6 @@
       font-size: 14px;
       line-height: 1.45;
     }
-    input[type="file"] { display: none; }
   </style>
 </head>
 <body>
@@ -232,7 +232,6 @@
         <button data-mode="discover" class="active">Entdecken</button>
         <button data-mode="bridge">Brücken bauen</button>
         <button data-mode="quiz">Quiz-Spur</button>
-        <label class="btn">Foto ersetzen <input type="file" id="photo-upload" accept="image/*" /></label>
       </div>
     </div>
   </header>
@@ -367,12 +366,6 @@
         document.querySelectorAll('#mode-tabs button[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
         renderPanel();
       };
-    });
-
-    $('#photo-upload').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      $('#scene-img').src = URL.createObjectURL(file);
     });
 
     init();
